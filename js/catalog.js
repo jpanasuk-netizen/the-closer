@@ -18,6 +18,19 @@
     ["week/2026-09-17_24/", "Sep 17–24"]
   ];
 
+  // House links: pages outside this hub. Absolute URLs, so they work from week/ subfolders too.
+  var house = [
+    ["https://qstreamingllc.com/", "Q Streaming LLC"],
+    ["https://qstreamingllc.com/pitch/", "Pitch Deck + 47s Video"],
+    ["https://x.com/Jasper_Black/status/2136997663086129546", "47s Video on X"],
+    ["https://huggingface.co/jpanasuk/tabby-tavern-stack", "Tabby Tavern"],
+    ["https://github.com/jpanasuk-netizen/tabby-tavern-stack", "Tabby Tavern Stack Extended"],
+    ["https://jpanasuk-netizen.github.io/house-hub/", "House Hub"],
+    ["https://jpanasuk-netizen.github.io/house-hub/museum/", "Museum of Stolen Fire"],
+    ["https://jpanasuk-netizen.github.io/grokbot-invite/", "Grok Bot Invite"],
+    ["https://connecture.solar-sizer.com/", "Connecture"]
+  ];
+
   var packets = [
     ["Closer", "https://jpanasuk-netizen.github.io/the-closer/", "https://huggingface.co/spaces/jpanasuk/the-closer"]
   ];
@@ -25,9 +38,17 @@
   var file = (location.pathname.split("/").pop() || "").split("?")[0];
   if (!file || file === "the-closer") file = "index.html";
 
+  // Pages live at the hub root; week pages sit one folder down.
+  var inWeek = /\/week\//.test(location.pathname);
+  var base = inWeek ? "../../" : "";
+
   var cat = pages.map(function (p) {
-    var on = file.toLowerCase() === p[0].toLowerCase() ? ' class="on"' : "";
-    return '<a href="' + p[0] + '"' + on + ">" + p[1] + "</a>";
+    var on = !inWeek && file.toLowerCase() === p[0].toLowerCase() ? ' class="on"' : "";
+    return '<a href="' + base + p[0] + '"' + on + ">" + p[1] + "</a>";
+  }).join("");
+
+  var hs = house.map(function (p) {
+    return '<a href="' + p[0] + '">' + p[1] + "</a>";
   }).join("");
 
   var pkt = packets.map(function (p) {
@@ -37,5 +58,6 @@
   mount.classList.add("closer-chrome");
   mount.innerHTML =
     '<nav class="catalog" aria-label="Closer catalog">' + cat + "</nav>" +
-    '<nav class="packets" aria-label="Live packets">' + pkt + "</nav>";
+    '<nav class="catalog house" aria-label="House links"><span class="lbl">House</span>' + hs +
+    '<span class="pair pkt">' + pkt + "</span></nav>";
 })();

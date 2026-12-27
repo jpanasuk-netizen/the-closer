@@ -69,3 +69,18 @@ header.top .closer-chrome {
   .closer-chrome,
   [data-closer-chrome] { display: none !important; }
 }
+
+/* House row: outside links, same mono style as the catalog. */
+.closer-chrome .house .lbl {
+  color: #93a4bb;
+  white-space: nowrap;
+  padding-right: 4px;
+  border-right: 1px solid rgba(34, 211, 238, 0.25);
+  margin-right: 2px;
+}
+.closer-chrome .house .pkt {
+  color: #93a4bb;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.closer-chrome .house .pkt a { color: #22d3ee; }
