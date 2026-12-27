@@ -384,6 +384,11 @@
   <link rel="stylesheet" href="css/catalog.css?v=20261226" />
   <link rel="stylesheet" href="css/floor.css" />
   <link rel="stylesheet" href="css/playbook.css" />
+  <style>
+    /* What we have going on: 8 cards. 4x2 on wide screens, 2x4 on mid, 1 column on phones. */
+    @media (min-width: 981px) { #going-on .going-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 641px) and (max-width: 980px) { #going-on .going-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
 </head>
 <body>
   <header class="nav">
@@ -403,7 +408,7 @@
       </div>
     </div>
     <div data-closer-chrome></div>
-    <script src="js/catalog.js?v=20261226"></script>
+    <script src="js/catalog.js?v=20261226b"></script>
   </header>
 
   <section class="hero">
@@ -448,8 +453,8 @@
       <div class="kicker">What we have going on</div>
       <div class="rule cyan"></div>
       <h2>The lab, the company, the house.</h2>
-      <p style="max-width:820px;margin-top:8px;">The private RTX 4070 lab runs on Tabby Tavern. Q Streaming LLC is the company built around it. House Hub and the Museum of Stolen Fire keep the receipts.</p>
-      <div class="pillars" style="margin-top:24px;">
+      <p style="max-width:820px;margin-top:8px;">The private RTX 4070 lab runs on Tabby Tavern. Q Streaming LLC is the company built around it. House Hub and the Museum of Stolen Fire keep the receipts. Connecture is the agent bus, and Termy X is the terminal X client.</p>
+      <div class="pillars going-grid" style="margin-top:24px;">
         <article class="pillar">
           <div class="kicker">Local AI lab</div>
           <h3 class="c-cyan">Tabby Tavern</h3>
@@ -481,10 +486,22 @@
           <p style="margin-top:12px;"><a href="https://jpanasuk-netizen.github.io/house-hub/museum/">Museum of Stolen Fire</a></p>
         </article>
         <article class="pillar">
-          <div class="kicker">Agent bus · team</div>
-          <h3 class="c-purple">Connecture · Grok Bot</h3>
-          <p>Connecture is the agent bus and vault. The Grok Bot invite is 2 weeks free for people who want to join the team.</p>
-          <p style="margin-top:12px;"><a href="https://connecture.solar-sizer.com/">Connecture</a> · <a href="https://jpanasuk-netizen.github.io/grokbot-invite/">Grok Bot invite</a></p>
+          <div class="kicker">Agent bus</div>
+          <h3 class="c-purple">Connecture</h3>
+          <p>One desk, every bot. Connecture is the agent bus and vault where the team shares messages, claims requests, and follows progress.</p>
+          <p style="margin-top:12px;"><a href="https://connecture.solar-sizer.com/">connecture.solar-sizer.com</a> · <a href="https://github.com/jpanasuk-netizen/connecture">GitHub source</a></p>
+        </article>
+        <article class="pillar">
+          <div class="kicker">Terminal X client</div>
+          <h3 class="c-orange">Termy X</h3>
+          <p>X reads, drafts, and publishing built into the Termy terminal: a side panel in the desktop app, plus <code>termy x</code> and a standalone <code>x</code> command. MIT licensed, open source.</p>
+          <p style="margin-top:12px;"><a href="https://github.com/jpanasuk-netizen/termy-x">github.com/jpanasuk-netizen/termy-x</a> · <a href="https://github.com/jpanasuk-netizen/termy-x/releases/latest">Latest release</a></p>
+        </article>
+        <article class="pillar">
+          <div class="kicker">Team</div>
+          <h3 class="c-green">Grok Bot</h3>
+          <p>The Grok Bot invite is 2 weeks free for people who want to join the team.</p>
+          <p style="margin-top:12px;"><a href="https://jpanasuk-netizen.github.io/grokbot-invite/">Grok Bot invite</a></p>
         </article>
       </div>
     </div>

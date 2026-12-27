@@ -28,7 +28,8 @@
     ["https://jpanasuk-netizen.github.io/house-hub/", "House Hub"],
     ["https://jpanasuk-netizen.github.io/house-hub/museum/", "Museum of Stolen Fire"],
     ["https://jpanasuk-netizen.github.io/grokbot-invite/", "Grok Bot Invite"],
-    ["https://connecture.solar-sizer.com/", "Connecture"]
+    ["https://connecture.solar-sizer.com/", "Connecture"],
+    ["https://github.com/jpanasuk-netizen/termy-x", "Termy X"]
   ];
 
   var packets = [
